@@ -1,0 +1,7 @@
+out/
+.git/
+*.class
+README.md
+run.bat
+run.ps1
+Dockerfile.txt

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System — AI Powered</title>
+    <meta name="description" content="Get personalized movie recommendations powered by AI. Describe your mood and let our AI find the perfect movie for you.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="intro">
+            <p class="eyebrow">AI-Powered Movie Recommendations</p>
+            <h1>What are you in the mood to watch?</h1>
+            <p class="intro-copy">Describe your vibe, a feeling, or a favorite movie — and let AI find the perfect match from our curated catalog.</p>
+        </header>
+
+        <!-- AI Search Section -->
+        <section id="aiSearchSection" class="ai-search-section">
+            <div class="ai-search-wrapper">
+                <div class="ai-icon-wrapper">
+                    <svg class="ai-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+                <textarea id="aiQueryInput" class="ai-query-input" placeholder="e.g. &quot;A mind-bending thriller that will keep me guessing&quot; or &quot;Something like Interstellar but more emotional&quot; or &quot;Feel-good Korean drama&quot;" rows="2"></textarea>
+                <button id="aiSearchBtn" class="ai-search-btn" type="button">
+                    <span class="btn-text">Ask AI</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="ai-suggestions">
+                <span class="suggestion-label">Try:</span>
+                <button class="suggestion-chip" data-query="A feel-good movie that will make me smile">😊 Feel-good</button>
+                <button class="suggestion-chip" data-query="An intense psychological thriller with plot twists">🔪 Thriller</button>
+                <button class="suggestion-chip" data-query="A visually stunning animated film for the whole family">✨ Animated</button>
+                <button class="suggestion-chip" data-query="A powerful war drama based on true events">⚔️ War drama</button>
+                <button class="suggestion-chip" data-query="Something like Parasite - dark comedy with social commentary">🎭 Like Parasite</button>
+            </div>
+        </section>
+
+        <!-- AI Loading State -->
+        <div id="aiLoading" class="ai-loading hidden">
+            <div class="ai-loading-inner">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring delay-1"></div>
+                <div class="pulse-ring delay-2"></div>
+                <svg class="ai-loading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+                </svg>
+            </div>
+            <p class="ai-loading-text">AI is analyzing our movie catalog...</p>
+        </div>
+
+        <!-- AI Results Section -->
+        <section id="aiResultsSection" class="results-panel ai-results hidden">
+            <div class="results-header">
+                <div>
+                    <p class="results-kicker"><svg class="inline-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/></svg> AI Recommendations</p>
+                    <h2 id="aiResultHeading">Here's what I found</h2>
+                </div>
+                <button id="clearAiResults" class="clear-btn">← Back to Browse</button>
+            </div>
+            <div id="aiRecommendationList" class="results-grid"></div>
+        </section>
+
+        <!-- Divider -->
+        <div id="browseDivider" class="browse-divider">
+            <span>or browse by genre & industry</span>
+        </div>
+
+        <!-- Existing Genre/Industry Filters -->
+        <form id="preferenceForm" class="selection-layout">
+            <section class="selection-card">
+                <div class="section-copy">
+                    <h2>Select Genre</h2>
+                    <p>Pick one genre or keep it open with all genres.</p>
+                </div>
+                <div id="genreOptions" class="choice-grid"></div>
+            </section>
+
+            <section class="selection-card">
+                <div class="section-copy">
+                    <h2>Select Industry</h2>
+                    <p>Indian includes Malayalam, Hindi, Tamil, Telugu, Bengali, Assamese, and Kannada. World Cinema includes all industries.</p>
+                </div>
+                <div class="industry-grid">
+                    <label class="industry-option">
+                        <input type="radio" name="industry" value="Indian">
+                        <span>
+                            <strong>Indian</strong>
+                            <small>Malayalam, Hindi, Tamil, Telugu, Bengali, Assamese, Kannada</small>
+                        </span>
+                    </label>
+                    <label class="industry-option">
+                        <input type="radio" name="industry" value="Hollywood">
+                        <span>
+                            <strong>Hollywood</strong>
+                            <small>English-language studio and mainstream U.S. cinema</small>
+                        </span>
+                    </label>
+                    <label class="industry-option">
+                        <input type="radio" name="industry" value="World Cinema" checked>
+                        <span>
+                            <strong>World Cinema</strong>
+                            <small>Includes Indian, Hollywood, and all global industries</small>
+                        </span>
+                    </label>
+                </div>
+            </section>
+        </form>
+
+        <section class="results-panel" id="browseResults">
+            <div class="results-header">
+                <div>
+                    <p class="results-kicker">Recommendations</p>
+                    <h2 id="resultHeading">Top picks for you</h2>
+                </div>
+                <span id="resultSummary" class="result-summary"></span>
+            </div>
+            <div id="recommendationList" class="results-grid"></div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
